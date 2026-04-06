@@ -1,0 +1,12 @@
+<header class="navbar">
+  <div class="navbar-brand">
+    <span class="navbar-icon">📏</span>
+    <h1 class="navbar-title">Welcome to Quantity Measurement</h1>
+  </div>
+  <div class="navbar-right">
+    @if (user) {
+      <span class="welcome-msg">Hello, {{ user.name }}</span>
+    }
+    <button type="button" class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+</header>

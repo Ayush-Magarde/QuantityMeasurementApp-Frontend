@@ -1,0 +1,26 @@
+
+> qma-frontend@0.0.0 start
+> ng serve
+
+[33m>[39m Building...
+[32m√[39m Building...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                   [2m | [22m[1mRaw size[22m
+[32mchunk-VBSHQCU7.js[39m  [2m | [22m[2m-[22m                       [2m | [22m [36m6.93 kB[39m[2m | [22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                    [2m | [22m [36m4.22 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m                  [2m | [22m [36m1.36 kB[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m           [2m | [22m[1m12.52 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                   [2m | [22m[1mRaw size[22m
+[32mchunk-LOUIDVGN.js[39m  [2m | [22m[2mquantity-component[22m      [2m | [22m[36m43.87 kB[39m[2m | [22m
+[32mchunk-5UHHHRWO.js[39m  [2m | [22m[2mregister-component[22m      [2m | [22m[36m34.45 kB[39m[2m | [22m
+[32mchunk-4343STYG.js[39m  [2m | [22m[2mlogin-component[22m         [2m | [22m[36m29.11 kB[39m[2m | [22m
+[32mchunk-CCRC7WTA.js[39m  [2m | [22m[2moauth-callback-component[22m[2m | [22m [36m4.89 kB[39m[2m | [22m
+
+Application bundle generation complete. [2.584 seconds] - 2026-04-06T07:08:19.847Z
+
+Watch mode enabled. Watching for file changes...
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m4200[22m/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+^C^C

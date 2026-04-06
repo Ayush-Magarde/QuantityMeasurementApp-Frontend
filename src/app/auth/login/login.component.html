@@ -1,0 +1,119 @@
+<div class="page">
+  <div class="card">
+    <div class="left-panel">
+      <div class="banner-wrap">
+        <img
+          class="banner-img"
+          src="banner-hero.svg"
+          alt=""
+          width="320"
+          height="224"
+        />
+      </div>
+      <p class="brand">QUANTITY MEASUREMENT</p>
+    </div>
+
+    <div class="right-panel">
+      <div class="tabs">
+        <span class="tab active">LOGIN</span>
+        <span class="tab inactive" routerLink="/register">SIGNUP</span>
+      </div>
+
+      @if (errorMsg) {
+        <div class="error-banner">{{ errorMsg }}</div>
+      }
+
+      <form (ngSubmit)="onSubmit()" [formGroup]="form" novalidate>
+        <div class="input-group">
+          <label>Email Id</label>
+          <input
+            type="email"
+            formControlName="email"
+            placeholder="Enter your email"
+            [class.error]="email.invalid && email.touched"
+            [class.success]="email.valid && email.touched"
+          />
+          <small class="error-message">
+            @if (email.touched && email.hasError('required')) {
+              <span>Email is required</span>
+            }
+            @if (email.touched && email.hasError('email')) {
+              <span>Enter a valid email</span>
+            }
+          </small>
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <div class="password-wrapper">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Enter your password"
+              [class.error]="password.invalid && password.touched"
+              [class.success]="password.valid && password.touched"
+            />
+            <span class="toggle-password" (click)="togglePassword()">
+              {{ showPassword ? '🙈' : '👁' }}
+            </span>
+          </div>
+          <small class="error-message">
+            @if (password.touched && password.hasError('required')) {
+              <span>Password is required</span>
+            }
+            @if (password.touched && password.hasError('minlength')) {
+              <span>Minimum 6 characters</span>
+            }
+          </small>
+        </div>
+
+        <button type="submit" class="btn-primary" [disabled]="loading">
+          {{ loading ? 'Logging in...' : 'Login' }}
+        </button>
+
+        <p class="bottom-text">
+          Don't have an account?
+          <a routerLink="/register">Signup</a>
+        </p>
+
+        <div class="signin-with">
+          <span>or sign in with</span>
+        </div>
+
+        @if (useMockApi) {
+          <button type="button" class="google-bottom-btn" (click)="mockSocialLogin('google')">
+            <svg
+              class="google-icon"
+              viewBox="0 0 48 48"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                fill="currentColor"
+                d="M24 20.2v7.7h10.5c-1.2 4.2-5 6.6-10.5 6.6-6.3 0-11.4-5.1-11.4-11.4S17.7 12.7 24 12.7c3 0 5.6 1.1 7.6 3l5.2-5.2C33.6 7.2 29.1 5.3 24 5.3 13.6 5.3 5.2 13.7 5.2 24.1S13.6 42.9 24 42.9c10.9 0 18-7.6 18-18.3 0-1.3-.1-2.3-.3-3.4H24z"
+              />
+            </svg>
+            Google
+          </button>
+        } @else {
+          <a class="google-bottom-btn" [href]="googleAuthUrl">
+            <svg
+              class="google-icon"
+              viewBox="0 0 48 48"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                fill="currentColor"
+                d="M24 20.2v7.7h10.5c-1.2 4.2-5 6.6-10.5 6.6-6.3 0-11.4-5.1-11.4-11.4S17.7 12.7 24 12.7c3 0 5.6 1.1 7.6 3l5.2-5.2C33.6 7.2 29.1 5.3 24 5.3 13.6 5.3 5.2 13.7 5.2 24.1S13.6 42.9 24 42.9c10.9 0 18-7.6 18-18.3 0-1.3-.1-2.3-.3-3.4H24z"
+              />
+            </svg>
+            Continue with Google
+          </a>
+        }
+      </form>
+    </div>
+  </div>
+</div>

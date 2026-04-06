@@ -1,0 +1,72 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Teal / slate theme (legacy --orange* names keep component CSS working) */
+  --orange: #0d9488;
+  --orange-dark: #0f766e;
+  --orange-soft: #ccfbf1;
+  --orange-muted: #5eead4;
+  --blue: #0d9488;
+  --blue-dark: #0f766e;
+  --green: #059669;
+  --red: #dc2626;
+  --bg: #ffffff;
+  --bg-page: #f1f5f9;
+  --white: #ffffff;
+  --border: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --text-light: #64748b;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg-page);
+  min-height: 100vh;
+  color: var(--text-primary);
+}
+
+.btn-primary {
+  width: 100%;
+  background: var(--orange);
+  color: white;
+  border: none;
+  padding: 13px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--orange-dark);
+}
+.btn-primary:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+input.error {
+  border: 2px solid var(--red) !important;
+  background-color: #fff7f7 !important;
+}
+
+input.success {
+  border: 2px solid var(--green) !important;
+  background-color: #f0fdf4 !important;
+}
+
+.error-message {
+  display: block;
+  color: var(--red);
+  font-size: 12px;
+  margin-top: 5px;
+  min-height: 16px;
+}
